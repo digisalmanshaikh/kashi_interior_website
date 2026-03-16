@@ -1,1 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashi Interior - Interior Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1565C0;--blue-dark:#0D47A1;--blue-light:#E3F2FD;--blue-mid:#1976D2;
+  --gold:#F5A623;--white:#fff;--gray:#f8f9fa;--text:#1a1a2e;--text-muted:#546e7a;
+  --font-head:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);overflow-x:hidden}
 
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #e0e7ef;transition:all .3s}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-size:18px;font-weight:700}
+.logo-text{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--blue-dark);line-height:1.1}
+.logo-text span{display:block;font-size:10px;font-family:var(--font-body);font-weight:400;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--blue);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--blue);color:#fff !important;padding:8px 20px;border-radius:6px;font-weight:500 !important}
+.nav-cta:hover{background:var(--blue-dark) !important;color:#fff !important}
+.nav-cta::after{display:none !important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid #e0e7ef;padding:1rem 1.5rem;z-index:999}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 0;border-bottom:1px solid #f0f0f0;color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
+
+/* HERO */
+.hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 40%,#1976D2 70%,#0288D1 100%);z-index:0}
+.hero-pattern{position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,255,255,.5) 40px,rgba(255,255,255,.5) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,.5) 40px,rgba(255,255,255,.5) 41px);z-index:1}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=80') center/cover;opacity:.18;z-index:2}
+.hero-content{position:relative;z-index:3;text-align:center;color:#fff;padding:0 1.5rem;max-width:800px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.15;margin-bottom:1.2rem;text-shadow:0 2px 20px rgba(0,0,0,.2)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);opacity:.9;margin-bottom:2rem;font-weight:300;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;font-family:var(--font-body)}
+.btn-primary{background:var(--gold);color:#1a1a2e}
+.btn-primary:hover{background:#e6971e;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.scroll-dot{width:6px;height:6px;background:rgba(255,255,255,.5);border-radius:50%;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* STATS */
+.stats{background:var(--blue-dark);padding:2.5rem 1.5rem}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-item{color:#fff}
+.stat-num{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:13px;opacity:.8;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* SECTIONS */
+section{padding:5rem 1.5rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:.7rem}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.2}
+.section-sub{color:var(--text-muted);font-size:1.05rem;max-width:560px;line-height:1.7}
+
+/* ABOUT */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:420px;object-fit:cover;border-radius:16px;background:linear-gradient(135deg,#E3F2FD,#BBDEFB)}
+.about-img-fake{width:100%;height:420px;border-radius:16px;background:linear-gradient(135deg,#1565C0,#0288D1);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.about-img-fake img{width:100%;height:100%;object-fit:cover;opacity:.7;mix-blend-mode:luminosity}
+.about-badge{position:absolute;bottom:-1rem;right:-1rem;background:var(--gold);color:#1a1a2e;padding:1rem 1.2rem;border-radius:12px;text-align:center;font-weight:600;font-size:13px;box-shadow:0 8px 24px rgba(245,166,35,.3)}
+.about-badge strong{display:block;font-size:2rem;font-family:var(--font-head)}
+.about-text p{color:var(--text-muted);line-height:1.8;margin-bottom:1.2rem;font-size:1.02rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.tag{background:var(--blue-light);color:var(--blue-dark);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500}
+.about-owner{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding:1.2rem;background:#f8f9fa;border-radius:12px;border-left:4px solid var(--blue)}
+.owner-avatar{width:50px;height:50px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:var(--font-head);font-size:18px;flex-shrink:0}
+.owner-info strong{display:block;font-size:15px}
+.owner-info span{font-size:13px;color:var(--text-muted)}
+
+/* SERVICES */
+.services{background:var(--gray)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:3rem}
+.service-card{background:#fff;border-radius:16px;padding:2rem;border:1px solid #e8edf5;transition:all .3s;cursor:default;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--blue);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,101,192,.1)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:52px;height:52px;background:var(--blue-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:24px}
+.service-card h3{font-size:17px;font-weight:600;color:var(--text);margin-bottom:.6rem;font-family:var(--font-head)}
+.service-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+.service-tag{display:inline-block;font-size:11px;background:var(--blue-light);color:var(--blue);padding:3px 10px;border-radius:20px;margin-top:.8rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+
+/* WHY US */
+.why{background:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.why-list{display:flex;flex-direction:column;gap:1.5rem}
+.why-item{display:flex;gap:1.2rem;align-items:flex-start}
+.why-num{width:40px;height:40px;background:var(--blue);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.why-item h4{font-size:16px;font-weight:600;margin-bottom:.3rem}
+.why-item p{font-size:14px;color:var(--text-muted);line-height:1.65}
+.why-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.why-box{border-radius:14px;padding:1.5rem;text-align:center}
+.why-box.b1{background:var(--blue);color:#fff}
+.why-box.b2{background:var(--blue-light);color:var(--blue-dark)}
+.why-box.b3{background:#FFF8E1;color:#e65100}
+.why-box.b4{background:#E8F5E9;color:#1b5e20}
+.why-box strong{display:block;font-size:2rem;font-family:var(--font-head);font-weight:700}
+.why-box span{font-size:13px;font-weight:500;margin-top:4px;display:block}
+
+/* GALLERY */
+.gallery{background:var(--gray)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;group}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,71,161,.7),transparent);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1rem}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay span{color:#fff;font-size:14px;font-weight:500}
+.gallery-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#90a4ae;font-weight:500;flex-direction:column;gap:6px}
+.g1{background:linear-gradient(135deg,#1a237e,#1565C0)}
+.g2{background:linear-gradient(135deg,#004d40,#00897b)}
+.g3{background:linear-gradient(135deg,#4a148c,#7b1fa2)}
+.g4{background:linear-gradient(135deg,#bf360c,#f4511e)}
+.g5{background:linear-gradient(135deg,#1b5e20,#43a047)}
+.g6{background:linear-gradient(135deg,#e65100,#ff9800)}
+.gallery-note{text-align:center;margin-top:1.5rem;color:var(--text-muted);font-size:14px;background:#fff;border:1px dashed #b0bec5;border-radius:10px;padding:1rem}
+
+/* CONTACT */
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;margin-top:3rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:46px;height:46px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:var(--blue)}
+.contact-item h4{font-size:14px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.contact-item p,.contact-item a{font-size:15px;color:var(--text);text-decoration:none;font-weight:500;display:block;line-height:1.6}
+.contact-item a:hover{color:var(--blue)}
+.contact-form{background:var(--gray);border-radius:20px;padding:2rem}
+.form-title{font-family:var(--font-head);font-size:1.4rem;font-weight:600;margin-bottom:1.5rem;color:var(--text)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid #dde3ec;border-radius:8px;font-size:14px;font-family:var(--font-body);color:var(--text);background:#fff;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{width:100%;background:var(--blue);color:#fff;padding:13px;border-radius:8px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:var(--font-body);transition:background .2s;margin-top:.5rem}
+.btn-submit:hover{background:var(--blue-dark)}
+.map-wrap{margin-top:2rem;border-radius:16px;overflow:hidden;height:200px;background:#E3F2FD;display:flex;align-items:center;justify-content:center;border:1px solid #e0e7ef}
+.map-wrap iframe{width:100%;height:100%;border:none}
+
+/* FOOTER */
+footer{background:var(--blue-dark);color:#fff;padding:3rem 1.5rem 1.5rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.8;margin-top:1rem;max-width:300px}
+.footer-logo{color:#fff;font-family:var(--font-head);font-size:22px;font-weight:700}
+.footer-logo span{display:block;font-size:11px;font-family:var(--font-body);font-weight:300;letter-spacing:2px;opacity:.7;text-transform:uppercase}
+.footer-col h4{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1rem;opacity:.6}
+.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,.75);font-size:14px;text-decoration:none;margin-bottom:.6rem;line-height:1.6;transition:color .2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:13px;opacity:.6}
+.footer-bottom a{color:rgba(255,255,255,.8);text-decoration:none;font-size:13px}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wa-tooltip{background:#fff;color:#1a1a2e;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;border:1px solid #e0e7ef}
+.wa-float:hover .wa-tooltip{opacity:1}
+.wa-btn{width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.4);cursor:pointer;text-decoration:none;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn svg{width:30px;height:30px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.why-grid,.contact-grid,.footer-top{grid-template-columns:1fr}
+  .about-img-fake,.about-badge{display:none}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .footer-top{gap:2rem}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  section{padding:3.5rem 1rem}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .why-visual{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">Kashi Interior<span>Interior Solutions</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About Us</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Navi Mumbai's Trusted Interior Experts</div>
+    <h1>Transform Your Space Into <em>Living Art</em></h1>
+    <p>From modular kitchens to full commercial interiors — we deliver every detail with precision, quality & style.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Get Free Consultation</a>
+      <a href="#gallery" class="btn btn-outline">View Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Projects Done</div></div>
+    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Core Services</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-fake">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Interior">
+          <div class="about-badge"><strong>10+</strong>Years of Excellence</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">About Kashi Interior</div>
+        <h2 class="section-title">Crafting Beautiful Spaces Since Day One</h2>
+        <p>Kashi Interior is a full-service interior and exterior solutions company based in Ghansoli, Navi Mumbai. We bring creativity, craftsmanship, and commitment to every project — big or small.</p>
+        <p>Led by <strong>Prince Jaiswal</strong> and the dedicated Kashi Interior team, we've transformed hundreds of homes, offices, hospitals, cafes, and hotels across Navi Mumbai with our end-to-end solutions.</p>
+        <div class="about-tags">
+          <span class="tag">Residential</span>
+          <span class="tag">Commercial</span>
+          <span class="tag">Hospital</span>
+          <span class="tag">Cafe</span>
+          <span class="tag">Hotel Interiors</span>
+        </div>
+        <div class="about-owner">
+          <div class="owner-avatar">PJ</div>
+          <div class="owner-info">
+            <strong>Prince Jaiswal</strong>
+            <span>Founder & Lead Designer — Kashi Interior</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Complete Interior & Exterior Solutions</h2>
+    <p class="section-sub">We handle everything from concept to completion, so you don't have to worry about a thing.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Customize Designing</h3>
+        <p>Bespoke interior design tailored to your taste, lifestyle, and space — from concept boards to finished rooms.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪑</div>
+        <h3>Furniture</h3>
+        <p>Custom and readymade furniture solutions crafted for comfort, durability, and aesthetic appeal.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍳</div>
+        <h3>Modular Kitchen</h3>
+        <p>Modern, space-efficient modular kitchens designed with premium materials and smart storage solutions.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖌️</div>
+        <h3>Painting</h3>
+        <p>Interior and exterior painting services with premium paints, texture finishes, and neat finishing.</p>
+        <span class="service-tag">Interior & Exterior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Civil Work</h3>
+        <p>Structural and civil construction work including partitions, flooring, false ceilings, and more.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Electrical Work</h3>
+        <p>Safe and certified electrical installations — wiring, switchboards, lighting setups, and fittings.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔩</div>
+        <h3>Fabrication</h3>
+        <p>Custom metal and wood fabrication — gates, railings, frames, and more, built to order.</p>
+        <span class="service-tag">Interior</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Exterior Solutions</h3>
+        <p>Building painting, structural repairs, plumbing, waterproofing, and complete exterior restoration.</p>
+        <span class="service-tag">Exterior</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">The Kashi Interior Difference</h2>
+        <div class="why-list" style="margin-top:2rem">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div><h4>End-to-End Service</h4><p>We manage everything from design to execution — one vendor, zero hassle.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div><h4>On-Time Delivery</h4><p>We respect your time and always deliver projects within the agreed timeline.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div><h4>Quality Materials</h4><p>Only premium, durable materials used across all our interior and exterior projects.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div><h4>Transparent Pricing</h4><p>No hidden charges. We provide detailed quotations before work begins.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="why-box b1"><strong>500+</strong><span>Happy Clients</span></div>
+        <div class="why-box b2"><strong>10+</strong><span>Years in Business</span></div>
+        <div class="why-box b3"><strong>8</strong><span>Service Types</span></div>
+        <div class="why-box b4"><strong>5★</strong><span>Avg. Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="section-label">Our Portfolio</div>
+    <h2 class="section-title">Our Work Speaks For Itself</h2>
+    <p class="section-sub">Browse through some of our best interior and exterior projects across Navi Mumbai.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80" alt="Living Room Interior">
+        <div class="gallery-overlay"><span>Living Room Design</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Modular Kitchen">
+        <div class="gallery-overlay"><span>Modular Kitchen</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&q=80" alt="Bedroom Design">
+        <div class="gallery-overlay"><span>Bedroom Interior</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="Office Interior">
+        <div class="gallery-overlay"><span>Office Space</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=400&q=80" alt="Cafe Interior">
+        <div class="gallery-overlay"><span>Cafe Interior</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Exterior Work">
+        <div class="gallery-overlay"><span>Exterior Work</span></div>
+      </div>
+    </div>
+    <div class="gallery-note">📸 <strong>Upload your own project photos</strong> to replace these placeholder images with your real work!</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Build Something Beautiful</h2>
+    <p class="section-sub">Reach out for a free consultation. We'll visit your site and give you a detailed quote.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Shop No. 3, Plot No. 259, Near Signature Hotel<br>Sector 5, Ghansoli, Navi Mumbai<br>Maharashtra 400701</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+918108680918">+91 81086 80918</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/918779838720" target="_blank">+91 87798 38720</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:kashiconstruction022@gmail.com">kashiconstruction022@gmail.com</a>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=Sector+5+Ghansoli+Navi+Mumbai+Maharashtra+400701&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Ramesh Shah"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Customize Designing</option>
+            <option>Furniture</option>
+            <option>Modular Kitchen</option>
+            <option>Painting</option>
+            <option>Civil Work</option>
+            <option>Electrical Work</option>
+            <option>Fabrication</option>
+            <option>Exterior Solutions</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Your Message</label><textarea placeholder="Tell us about your project..."></textarea></div>
+        <button class="btn-submit" onclick="submitForm()">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Kashi Interior<span>Interior Solutions</span></div>
+        <p>Your trusted partner for all interior and exterior solutions in Navi Mumbai. Quality work, on time, every time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Custom Designing</a>
+        <a href="#services">Modular Kitchen</a>
+        <a href="#services">Furniture</a>
+        <a href="#services">Painting</a>
+        <a href="#services">Civil & Electrical</a>
+        <a href="#services">Exterior Work</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📞 +91 81086 80918</p>
+        <p>💬 +91 87798 38720</p>
+        <p>📧 kashiconstruction022@gmail.com</p>
+        <p>📍 Ghansoli, Navi Mumbai</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kashi Interior. All rights reserved. | Prince Jaiswal & Kashi Interior Team</p>
+      <a href="https://wa.me/918779838720" target="_blank">WhatsApp Us</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">Chat with us on WhatsApp!</div>
+  <a href="https://wa.me/918779838720?text=Hello%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" class="wa-btn" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.528 5.855L0 24l6.332-1.496A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.012-1.374l-.36-.214-3.735.882.916-3.64-.235-.374A9.784 9.784 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+  </a>
+</div>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+function submitForm(){
+  alert('Thank you for your enquiry! Prince Jaiswal from Kashi Interior will contact you shortly.\n\nOr WhatsApp us directly at +91 87798 38720');
+}
+window.addEventListener('scroll',function(){
+  var nav=document.getElementById('navbar');
+  if(window.scrollY>50){nav.style.boxShadow='0 2px 20px rgba(0,0,0,.08)'}
+  else{nav.style.boxShadow='none'}
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var target=document.querySelector(this.getAttribute('href'));
+    if(target){e.preventDefault();var y=target.getBoundingClientRect().top+window.scrollY-68;window.scrollTo({top:y,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
